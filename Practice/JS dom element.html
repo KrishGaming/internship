@@ -1,0 +1,67 @@
+<html>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Playing with DOM</title>
+    <style>
+        body {
+             font-family: Arial, sans-serif; padding: 20px;
+             background: linear-gradient(135deg,#71b7e6,#9b59b6);
+             }
+        .highlight { background-color: yellow; }
+        button { margin: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1 id="title">Hello, DOM!</h1>
+    <p id="description">This is a paragraph that we will manipulate using JavaScript.</p>
+    <ul id="list">
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+
+    <button id="changeTextBtn">Change Text</button>
+    <button id="addItemBtn">Add List Item</button>
+    <button id="highlightBtn">Highlight Paragraph</button>
+    <button id="removeItemBtn">Remove Last Item</button>
+
+    <script>
+        
+        const title = document.getElementById('title');
+        const description = document.getElementById('description');
+        const list = document.getElementById('list');
+
+        
+        document.getElementById('changeTextBtn').addEventListener('click', () => {
+            title.textContent = "DOM Manipulation is Fun!";
+            description.textContent = "We just changed this text using JavaScript.";
+        });
+
+        
+        document.getElementById('addItemBtn').addEventListener('click', () => {
+            const newItem = document.createElement('li');
+            newItem.textContent = `Item ${list.children.length + 1}`;
+            list.appendChild(newItem);
+        });
+
+        
+        document.getElementById('highlightBtn').addEventListener('click', () => {
+            description.classList.toggle('highlight');
+        });
+
+
+        document.getElementById('removeItemBtn').addEventListener('click', () => {
+            if (list.lastElementChild) {
+                list.removeChild(list.lastElementChild);
+            } else {
+                alert("No more items to remove!");
+            }
+        });
+    </script>
+
+</body>
+</html>
+
+</html>
